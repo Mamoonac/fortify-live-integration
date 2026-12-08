@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — Fortify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "lemon-light": "#FFFFF4",
+                        "lemon-soft": "#FFFF9F",
+                        "lime-accent": "#E6E673",
+                        "lime-dark": "#4D4D14",
+                        "forest-ink": "#26260A"
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-lemon-light text-forest-ink font-sans antialiased min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-lg bg-white rounded-2xl border border-lime-accent/35 shadow-sm p-8">
+        <div class="mb-6">
+            <a href="login.html" class="text-xs font-bold uppercase tracking-widest text-lime-dark">Fortify Security</a>
+            <p id="stepIndicator" class="text-[11px] font-semibold text-lime-dark uppercase tracking-wider mt-4">Step 1 of 2 · Verify your email</p>
+            <h1 id="registerHeading" class="text-2xl font-bold text-forest-ink mt-2">Create your account</h1>
+            <p id="registerInstructions" class="text-sm text-slate-600 mt-1">Verify your Gmail address to continue to registration.</p>
+        </div>
+
+        <div id="formAlert" class="hidden mb-4 p-3 rounded-lg text-sm font-medium" role="status" aria-live="polite"></div>
+
+        <section id="emailVerificationStep" aria-labelledby="registerHeading">
+            <div class="space-y-4">
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-forest-ink mb-1">Gmail Address</label>
+                    <div class="flex gap-2">
+                        <input type="email" id="email" autocomplete="email" placeholder="name@gmail.com" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-lg border border-lime-accent/50 bg-lemon-light/40 focus:outline-none focus:ring-2 focus:ring-lime-accent text-sm">
+                        <button type="button" id="sendCodeBtn" class="px-4 py-2.5 rounded-lg bg-lemon-soft hover:bg-lime-accent text-forest-ink border border-lime-accent/60 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+                            Send Code
+                        </button>
+                    </div>
+                    <p id="emailError" class="hidden text-xs text-red-600 mt-1"></p>
+                    <p id="otpStatus" class="hidden text-xs text-lime-dark font-medium mt-1" role="status"></p>
+                </div>
+
+                <div id="verificationCodeStep" class="hidden">
+                    <label for="verificationCode" class="block text-sm font-semibold text-forest-ink mb-1">6-digit email code</label>
+                    <input type="text" id="verificationCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter the code from your email" class="w-full px-3.5 py-2.5 rounded-lg border border-lime-accent/50 bg-lemon-light/40 focus:outline-none focus:ring-2 focus:ring-lime-accent text-sm tracking-widest">
+                    <p id="verificationCodeError" class="hidden text-xs text-red-600 mt-1"></p>
+                    <button type="button" id="verifyCodeBtn" class="w-full mt-4 py-3 rounded-lg bg-forest-ink hover:bg-lime-dark text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                        Verify Email &amp; Continue
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <form id="registerForm" class="hidden space-y-4" novalidate>
+            <p class="p-3 rounded-lg bg-lemon-light border border-lime-accent/40 text-sm text-forest-ink">
+                Verified email: <strong id="verifiedEmail"></strong>
+            </p>
+            <div>
+                <label for="fullName" class="block text-sm font-semibold text-forest-ink mb-1">Full Name</label>
+                <input type="text" id="fullName" autocomplete="name" class="w-full px-3.5 py-2.5 rounded-lg border border-lime-accent/50 bg-lemon-light/40 focus:outline-none focus:ring-2 focus:ring-lime-accent text-sm">
+                <p id="fullNameError" class="hidden text-xs text-red-600 mt-1"></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-forest-ink mb-1">Password</label>
+                    <input type="password" id="password" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-lg border border-lime-accent/50 bg-lemon-light/40 focus:outline-none focus:ring-2 focus:ring-lime-accent text-sm">
+                    <p id="passwordError" class="hidden text-xs text-red-600 mt-1"></p>
+                </div>
+                <div>
+                    <label for="confirmPassword" class="block text-sm font-semibold text-forest-ink mb-1">Confirm Password</label>
+                    <input type="password" id="confirmPassword" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-lg border border-lime-accent/50 bg-lemon-light/40 focus:outline-none focus:ring-2 focus:ring-lime-accent text-sm">
+                    <p id="confirmPasswordError" class="hidden text-xs text-red-600 mt-1"></p>
+                </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-lemon-light border border-lime-accent/40 flex items-center justify-between">
+                <label class="flex items-center gap-3 cursor-pointer select-none">
+                    <input type="checkbox" id="notRobotCheck" class="w-4 h-4 rounded border-lime-accent text-lime-dark focus:ring-lime-accent">
+                    <span class="text-sm font-semibold text-forest-ink">I'm not a robot</span>
+                </label>
+                <span class="text-[11px] font-bold text-lime-dark uppercase tracking-wider">Human Check</span>
+            </div>
+            <p id="notRobotCheckError" class="hidden text-xs text-red-600 -mt-2"></p>
+
+            <div class="pt-1">
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" id="authAgree" class="mt-1 rounded border-lime-accent text-lime-dark focus:ring-lime-accent">
+                    <span class="text-xs text-slate-600">I confirm that I will only scan applications I own or have explicit permission to test.</span>
+                </label>
+                <p id="authAgreeError" class="hidden text-xs text-red-600 mt-1"></p>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-lg bg-lemon-soft hover:bg-lime-accent text-forest-ink font-semibold text-sm shadow-sm transition cursor-pointer">
+                Create Account
+            </button>
+            <button type="button" id="changeEmailBtn" class="w-full py-2 text-sm text-lime-dark hover:underline">
+                Use a different email
+            </button>
+        </form>
+
+        <p class="text-xs text-slate-500 mt-5 text-center">
+            Already have an account? <a href="login.html" class="font-semibold text-lime-dark hover:underline">Sign in</a>
+        </p>
+    </main>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Fortify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lemon-light': '#FFFFF4',
+                        'lemon-soft': '#FFFF9F',
+                        'lime-accent': '#E6E673',
+                        'lime-dark': '#4D4D14',
+                        'forest-ink': '#26260A',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-lemon-light text-forest-ink font-sans antialiased">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-[#F7F779] border-r border-lime-accent/30 text-forest-ink flex flex-col justify-between flex-shrink-0">
+            <div>
+                <div class="flex items-center gap-3 px-6 py-6 border-b border-lime-accent/25">
+                    <div class="w-9 h-9 rounded-lg bg-lime-accent flex items-center justify-center text-forest-ink font-bold text-lg shadow-sm">
+                        F
+                    </div>
+                    <div>
+                        <h1 class="text-forest-ink font-bold tracking-wider text-base leading-none">FORTIFY</h1>
+                        <span class="text-[10px] tracking-widest text-lime-dark uppercase font-semibold">Security Testing</span>
+                    </div>
+                </div>
+
+                <nav class="mt-6 px-3 space-y-1">
+                    <a href="index.html" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-lg bg-lime-accent text-forest-ink font-semibold text-sm shadow-sm transition">
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="new-test.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-lemon-soft font-medium text-sm transition">
+                        <span>New Security Test</span>
+                    </a>
+                    <a href="findings.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-lemon-soft font-medium text-sm transition">
+                        <span>Testing History</span>
+                    </a>
+                    <!-- Account Settings was a dead href="#" link with no
+                         page, route or handler. Removed until that page
+                         is implemented, instead of linking nowhere. -->
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-lime-accent/25 space-y-3">
+                <button id="logoutBtn" class="w-full text-left px-4 py-2 text-sm text-forest-ink/80 hover:text-forest-ink hover:bg-lemon-soft rounded-lg transition cursor-pointer font-medium">
+                    Logout
+                </button>
+                <div class="flex items-center gap-3 px-3 py-2 bg-lemon-soft border border-lime-accent/40 rounded-lg">
+                    <div id="userInitials" class="w-8 h-8 rounded-full bg-lime-dark flex items-center justify-center text-white text-xs font-bold">
+                        --
+                    </div>
+                    <div class="overflow-hidden">
+                        <p id="sidebarUserName" class="text-sm font-semibold text-forest-ink truncate">Loading user...</p>
+                        <p id="sidebarUserRole" class="text-xs text-lime-dark truncate">Security Analyst</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            
+            <header class="h-16 bg-white border-b border-lime-accent/30 flex items-center justify-between px-8 flex-shrink-0">
+                <div class="flex items-center gap-2 text-sm text-lime-dark font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-lime-accent"></span>
+                    <span>Secure testing workspace</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p id="headerUserName" class="text-sm font-semibold text-forest-ink leading-none">Account</p>
+                        <p class="text-xs text-lime-dark mt-1">Verified Session</p>
+                    </div>
+                    <div id="headerUserInitials" class="w-9 h-9 rounded-full bg-lemon-soft text-forest-ink border border-lime-accent/50 flex items-center justify-center text-sm font-bold">
+                        --
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-8">
+                <div class="max-w-6xl mx-auto space-y-6">
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-bold text-lime-dark uppercase tracking-widest">Overview</p>
+                            <h2 id="welcomeHeading" class="text-2xl font-bold text-forest-ink mt-1">Welcome back</h2>
+                            <p class="text-sm text-slate-600 mt-1">Monitor your authorized security testing activity and continue recent work.</p>
+                        </div>
+                        <a href="new-test.html" id="startNewTestBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-lemon-soft hover:bg-lime-dark hover:text-white text-forest-ink text-sm font-semibold shadow-sm transition">
+                            <span>+ Start New Security Test</span>
+                        </a>
+                    </div>
+
+                    <!-- Stat Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="bg-white p-6 rounded-xl border border-lime-accent/30 shadow-sm flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Scans</p>
+                                <p id="statTotalScans" class="text-3xl font-bold text-forest-ink mt-2">—</p>
+                                <p class="text-xs text-lime-dark mt-1">Synced with your account</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-lg bg-lemon-soft text-lime-dark flex items-center justify-center font-bold text-sm">
+                                #
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl border border-lime-accent/30 shadow-sm flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Completed Scans</p>
+                                <p id="statCompletedScans" class="text-3xl font-bold text-forest-ink mt-2">—</p>
+                                <p class="text-xs text-emerald-700 mt-1">Ready for review</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-bold text-sm">
+                                ✓
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl border border-lime-accent/30 shadow-sm flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Findings Identified</p>
+                                <p id="statFindings" class="text-3xl font-bold text-forest-ink mt-2">—</p>
+                                <p class="text-xs text-amber-700 mt-1">Requires analyst review</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center font-bold text-sm">
+                                !
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity + Guidance -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white rounded-xl border border-lime-accent/30 shadow-sm overflow-hidden">
+                            <div class="px-6 py-5 border-b border-lime-accent/20 flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-base font-bold text-forest-ink">Recent Testing Activity</h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Latest scans tied to your signed-in account</p>
+                                </div>
+                                <a href="findings.html" class="text-xs font-semibold text-lime-dark hover:underline">View all</a>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-lemon-light text-[11px] font-semibold text-lime-dark uppercase tracking-wider border-b border-lime-accent/20">
+                                            <th class="px-6 py-3">Target Website</th>
+                                            <th class="px-6 py-3">Test Date</th>
+                                            <th class="px-6 py-3">Scan Status</th>
+                                            <th class="px-6 py-3">Findings</th>
+                                            <th class="px-6 py-3 text-right">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentActivityBody" class="divide-y divide-lime-accent/15 text-sm"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div class="bg-gradient-to-br from-forest-ink via-lime-dark to-lime-accent text-white p-6 rounded-xl shadow-sm">
+                                <span class="text-xs font-semibold tracking-wider uppercase text-lemon-soft">AI Guidance</span>
+                                <h3 class="text-lg font-bold mt-2">AI review ready</h3>
+                                <p class="text-xs text-lemon-light/90 mt-2 leading-relaxed">
+                                    Review scan findings and generate analyst-guided security recommendations once a scan completes.
+                                </p>
+                                <a href="findings.html" class="mt-5 inline-block w-full text-center py-2.5 px-4 rounded-lg bg-white text-forest-ink hover:bg-lemon-soft font-semibold text-xs transition">
+                                    Review recommendations
+                                </a>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border border-lime-accent/30 shadow-sm">
+                                <p class="text-[11px] font-bold text-lime-dark uppercase tracking-wider">Responsible Testing</p>
+                                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                                    Fortify supports analyst decision-making. AI-generated recommendations and test cases require human review and are never executed automatically.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

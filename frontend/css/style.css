@@ -1,0 +1,32 @@
+/* Fortify Lemon Yellow Theme */
+:root {
+    --lemon-primary: #FFFF9F;
+    --lemon-background: #FFFFF4;
+    --lemon-surface: #F7F779;
+    --olive-text: #26260A;
+    --olive-accent: #4D4D14;
+    --lemon-border: #E6E673;
+}
+
+/* Smooth scrolling & subtle custom scrollbar */
+html {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--lemon-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--lemon-border);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--olive-accent);
+}
